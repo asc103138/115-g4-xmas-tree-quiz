@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>115四上期末複習｜聖誕樹彩繪與裝飾派對 (18題完整版)</title>
+  <style>
+    :root {
+      --bg-night: #0f1c2e;
+      --bg-card: #ffffff;
+      --pine-dark: #164e3f;
+      --pine-mid: #1f6f54;
+      --xmas-red: #d63638;
+      --xmas-gold: #f5b700;
+      --xmas-cream: #fff9ef;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 30px rgba(15, 28, 46, 0.18);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: linear-gradient(160deg, #0b1626 0%, #162b49 55%, #1d3b5c 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(11, 22, 38, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(245, 183, 0, 0.35);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { font-size: 28px; line-height: 1; }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; color: #ffe58f; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: #cbd5e1; }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .progress-bar-wrap {
+      width: 120px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f5b700, #4ade80);
+      transition: width 0.35s ease;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(520px, 1.15fr) 1fr;
+      gap: 20px;
+      max-width: 1740px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; padding: 12px; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .left-panel { display: flex; flex-direction: column; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f1f5f9;
+      padding: 6px;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--pine-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .quiz-section {
+      padding: 20px 22px;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-dot.current { border-color: var(--xmas-red); color: var(--xmas-red); transform: scale(1.08); }
+    .q-dot.solved { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+    .subject-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .badge-國語 { background: #fef2f2; color: #b91c1c; }
+    .badge-數學 { background: #eff6ff; color: #1d4ed8; }
+    .badge-社會 { background: #f0fdf4; color: #15803d; }
+
+    .question-text {
+      font-size: 1.28rem;
+      line-height: 1.68;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: #0f172a;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.88em;
+      line-height: 1.05;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+    .frac .den { padding: 1px 3px 0; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .opt-btn:hover:not(:disabled) { background: #fffbeb; border-color: var(--xmas-gold); }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      line-height: 1.58;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.success { background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46; }
+    .feedback-box.error { background: #fef2f2; border: 1.5px solid #f87171; color: #991b1b; }
+
+    .next-q-btn {
+      margin-top: 10px;
+      padding: 9px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--pine-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    /* 裝飾百寶箱 (18個) */
+    .ornament-box { padding: 14px 16px 18px; background: var(--xmas-cream); }
+    .box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .box-header h2 { margin: 0; font-size: 0.98rem; color: var(--pine-dark); }
+    .box-tip { font-size: 0.75rem; color: var(--text-muted); }
+
+    .ornament-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-height: 295px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .orn-item {
+      position: relative;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: grab;
+      user-select: none;
+    }
+    .orn-item.unlocked:hover { border-color: var(--xmas-gold); transform: translateY(-2px); }
+    .orn-item.locked { background: #f1f5f9; opacity: 0.6; cursor: not-allowed; filter: grayscale(0.85); }
+    .orn-item svg { width: 36px; height: 36px; pointer-events: none; }
+    .orn-name { font-size: 0.72rem; font-weight: 700; color: var(--text-main); text-align: center; }
+    .lock-badge { position: absolute; top: 3px; right: 4px; font-size: 0.7rem; }
+
+    /* 右側畫布區 */
+    .right-panel { display: flex; flex-direction: column; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .mode-group { display: flex; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 10px; }
+
+    .tool-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .tool-btn.active { background: #fff; color: var(--xmas-red); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+
+    .palette { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .color-swatch {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+      cursor: pointer;
+      position: relative;
+    }
+    .color-swatch.active { transform: scale(1.18); box-shadow: 0 0 0 2.5px #0f172a; }
+    .color-swatch.locked { opacity: 0.35; cursor: not-allowed; }
+    .color-swatch.locked::after {
+      content: "🔒"; font-size: 9px; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .size-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .action-mini { margin-left: auto; display: flex; gap: 6px; }
+    .mini-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: #f1f5f9; }
+
+    .stage-wrap {
+      padding: 16px;
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 28, 46, 0.25);
+      background: #0f233c;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .canvas-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #bgCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; }
+    #stickerLayer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+    .stage-mode-move #drawCanvas { pointer-events: none; }
+    .stage-mode-move #stickerLayer { pointer-events: auto; }
+    .stage-mode-draw #drawCanvas { pointer-events: auto; cursor: crosshair; }
+    .stage-mode-draw #stickerLayer { pointer-events: none; }
+
+    .placed-sticker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: move;
+      touch-action: none;
+      user-select: none;
+      padding: 4px;
+      border-radius: 10px;
+      border: 2px dashed transparent;
+    }
+    .placed-sticker.selected { border-color: #ffe58f; background: rgba(255, 255, 255, 0.14); }
+    .placed-sticker svg { display: block; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); }
+
+    .sticker-controls {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 4px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .placed-sticker.selected .sticker-controls { display: flex; }
+
+    .sc-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sc-btn.del { background: #ef4444; }
+
+    /* 匯出與座號選擇區 */
+    .export-bar {
+      padding: 16px;
+      background: #fff;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+
+    .export-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .export-bar { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .export-btn {
+      flex: 1;
+      min-width: 210px;
+      border: none;
+      background: linear-gradient(135deg, #d63638, #b91c1c);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(214, 54, 56, 0.3);
+    }
+
+    .coloring-btn {
+      flex: 1;
+      min-width: 210px;
+      border: 2px solid #0f172a;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .coloring-btn:hover { background: #f1f5f9; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .modal-card h3 { margin: 0 0 8px; color: var(--pine-dark); }
+    .modal-card p { margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted); }
+    .modal-card img { max-width: 100%; max-height: 56vh; border-radius: 12px; border: 2px solid #e2e8f0; margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffe58f;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🎄</span>
+      <div>
+        <h1>四年級期末複習｜聖誕樹彩繪與裝飾派對 (18題完整版)</h1>
+        <p>答對國語、數學、社會題目解鎖 18 款裝飾品與畫筆，可匯出彩色卡片或「黑白著色圖檔」列印！</p>
+      </div>
+    </div>
+    <div class="progress-pill">
+      <span id="progressText">已完成 0 / 18 題</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <span id="telemetryPill" style="font-size:0.78rem;color:#fde047;border-left:1px solid rgba(255,255,255,0.25);padding-left:10px;">答對率 --%｜☁️ 未選座號</span>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- 左側：答題與裝飾品解鎖 -->
+    <section class="panel left-panel">
+      <div class="tabs" id="subjectTabs">
+        <button class="tab-btn active" data-subject="全部">全部 (18)</button>
+        <button class="tab-btn" data-subject="國語">國語 (6)</button>
+        <button class="tab-btn" data-subject="數學">數學 (6)</button>
+        <button class="tab-btn" data-subject="社會">社會 (6)</button>
+      </div>
+
+      <div class="quiz-section">
+        <div class="q-nav" id="qNav"></div>
+        <div id="quizBody">
+          <span class="subject-badge" id="subjectBadge">國語</span>
+          <p class="question-text" id="questionText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="feedback-box" id="feedbackBox"></div>
+        </div>
+      </div>
+
+      <div class="ornament-box">
+        <div class="box-header">
+          <h2>🎁 聖誕裝飾百寶箱 (18款)</h2>
+          <span class="box-tip">答對一題解鎖一款，點擊放到樹上！</span>
+        </div>
+        <div class="ornament-grid" id="ornamentGrid"></div>
+      </div>
+    </section>
+
+    <!-- 右側：聖誕樹彩繪與裝飾畫布 -->
+    <section class="panel right-panel">
+      <div class="toolbar">
+        <div class="mode-group">
+          <button class="tool-btn active" id="modeMoveBtn" data-mode="move">✋ 移動裝飾</button>
+          <button class="tool-btn" id="modeDrawBtn" data-mode="draw">🖌️ 彩繪畫筆</button>
+          <button class="tool-btn" id="modeEraseBtn" data-mode="erase">🧽 橡皮擦</button>
+        </div>
+
+        <div class="palette" id="colorPalette"></div>
+
+        <select class="size-select" id="brushSize" aria-label="畫筆粗細">
+          <option value="5">細筆</option>
+          <option value="12" selected>中筆</option>
+          <option value="22">粗筆</option>
+        </select>
+
+        <div class="action-mini">
+          <button class="mini-btn" id="undoDrawBtn">↩️ 復原</button>
+          <button class="mini-btn" id="clearDrawBtn">🗑️ 清塗鴉</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="canvas-stage stage-mode-move" id="canvasStage">
+          <canvas id="bgCanvas" width="600" height="750"></canvas>
+          <canvas id="drawCanvas" width="600" height="750"></canvas>
+          <div id="stickerLayer"></div>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <div class="field">
+          <label for="studentSelect">🧑‍🎓 班級座號姓名（四年丙班）</label>
+          <select id="studentSelect">
+            <option value="">-- 請選擇座號姓名 --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wishText">💌 聖誕祝福語</label>
+          <input type="text" id="wishText" value="聖誕快樂！期末考順利加油！" maxlength="40" />
+        </div>
+        <div class="export-actions">
+          <button class="export-btn" id="exportColoringBtn">📤 繳交作品給老師（轉成黑白著色版）</button>
+          <button class="coloring-btn" id="exportPngBtn">📤 繳交彩色完成圖給老師</button>
+          <button class="mini-btn" id="loadGasBtn" style="padding:11px 14px;border-radius:12px;">📥 載入雲端進度</button>
+          <button class="mini-btn" id="syncGasBtn" style="padding:11px 14px;border-radius:12px;">☁️ 同步作答紀錄</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">🎉 你的聖誕樹圖檔完成囉！</h3>
+      <p id="modalUploadStatus" style="font-weight:700;color:#15803d;margin-bottom:6px;"></p>
+      <p>作品已送交給老師，你可以直接關閉視窗，或視需要另存／列印。</p>
+      <img id="previewImg" alt="聖誕樹卡片預覽" />
+      <div class="modal-actions">
+        <button class="export-btn" id="closeModalBtn" style="min-width:140px;">✅ 完成關閉</button>
+        <a id="manualDownloadLink" class="mini-btn" style="text-decoration:none; display:inline-flex; align-items:center;" download="聖誕樹圖檔.png">⬇️ 另存到本機</a>
+        <button class="mini-btn" id="printImgBtn">🖨️ 直接列印</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // GAS 後端設定（若採本機/GitHub Pages 開啟，請填入部署後的 /exec 網址）
+    // =========================================================
+    const GAS_WEB_APP_URL = "";
+
+    // =========================================================
+    // 0. 115四丙 班級座號名單 (共 28 位)
+    // =========================================================
+    // 公開版已去識別化，僅保留座號 01號～28號（老師自用時可依需求自行填入姓名）
+    const CLASS_ROSTER = Array.from({ length: 28 }, (_, i) => ({
+      seat: String(i + 1).padStart(2, "0"),
+      name: ""
+    }));
+
+    const studentSelect = document.getElementById("studentSelect");
+    CLASS_ROSTER.forEach(s => {
+      const label = s.name ? `${s.seat}號 ${s.name}` : `${s.seat}號`;
+      const opt = document.createElement("option");
+      opt.value = label;
+      opt.textContent = label;
+      studentSelect.appendChild(opt);
+    });
+    studentSelect.addEventListener("change", () => {
+      updateTelemetryUI();
+      if (studentSelect.value) {
+        if (state.solvedIds.size === 0 && state.placedStickers.length === 0) {
+          loadProgressFromGAS(studentSelect.value, false);
+        } else {
+          syncToGAS(null);
+        }
+      }
+    });
+
+    // =========================================================
+    // 1. 115四上期末 國語(6)、數學(6)、社會(6) 共 18 題
+    // =========================================================
+    const QUESTIONS = [
+      // --- 國語 6 題 ---
+      {
+        id: 0, subject: "國語", unit: "L09〈王子折箭〉",
+        question: "在〈王子折箭〉學到的「不分」四字語詞中，下面哪一個語詞用來形容「雙方的程度或實力相當，難以分出勝負」？",
+        options: ["不分彼此", "不分高下", "不分晝夜", "不分善惡"],
+        answer: 1,
+        explanation: "「不分高下」表示程度或實力相當，分不出誰高誰低；「不分晝夜」則是白天晚上都不停歇的意思喔！",
+        unlockOrnament: 0, unlockColor: "#f5b700"
+      },
+      {
+        id: 1, subject: "國語", unit: "L10 句子縮短抓重點",
+        question: "課本教我們「把原因和舉例刪掉，就能找到句子的重點」。請問「珊瑚礁不但能讓海洋生物藏身，還有足夠的食物，所以是許多魚類及海星等海洋生物養育下一代的好地方。」縮短後的重點是？",
+        options: ["珊瑚礁有足夠的食物", "珊瑚礁是海洋生物養育下一代的好地方", "魚類和海星喜歡吃東西", "海洋生物會躲在珊瑚礁裡"],
+        answer: 1,
+        explanation: "把原因（能藏身、有足夠食物）與舉例（魚類及海星等）刪掉後，句子的核心重點就是「珊瑚礁是海洋生物養育下一代的好地方」！",
+        unlockOrnament: 1, unlockColor: "#ef4444"
+      },
+      {
+        id: 2, subject: "國語", unit: "L11〈美食島〉",
+        question: "在〈美食島〉一課中，翻車魚以為自己一口氣吞下好多「紅白相間的水母」，其實牠真正吃下去的是什麼？",
+        options: ["塑膠袋", "白色湯匙", "浮游生物", "珊瑚礁"],
+        answer: 0,
+        explanation: "課文用「紅白相間的水母」借代漂浮在海裡的塑膠袋，提醒我們減少塑膠垃圾、保護海洋生態！",
+        unlockOrnament: 2, unlockColor: "#38bdf8"
+      },
+      {
+        id: 3, subject: "國語", unit: "統整活動四",
+        question: "在〈統整活動四〉學到閱讀文章要區分「大意」和「主旨」。請問什麼是文章的「主旨」？",
+        options: ["文章裡面出現最多的生字", "作者寫作這篇文章的目的或要表達的想法", "故事裡所有角色的對話紀錄", "文章第一段的最後一句話"],
+        answer: 1,
+        explanation: "大意是文章的主要內容，而「主旨」則是作者寫這篇文章的目的或想傳達的想法！",
+        unlockOrnament: 3, unlockColor: "#fb7185"
+      },
+      {
+        id: 4, subject: "國語", unit: "L07〈松鼠先生的麵包〉",
+        question: "在〈松鼠先生的麵包〉學到「使用和心情相關的語詞，能讓讀者感受到情緒轉折」。下面哪一個語詞最適合形容「經歷失敗後感到非常失望難過」的心情？",
+        options: ["信心滿滿", "灰心不已", "非常感動", "異口同聲"],
+        answer: 1,
+        explanation: "「灰心不已」表示非常失望、難過；而「信心滿滿」則是充滿希望與把握！",
+        unlockOrnament: 4, unlockColor: "#a855f7"
+      },
+      {
+        id: 5, subject: "國語", unit: "L08〈平凡的大俠〉",
+        question: "在〈平凡的大俠〉一課中，作者怎樣寫出大姐姐借傘給「我」的經過，讓這個故事讓人印象更深刻？",
+        options: ["詳細描寫人物的連續動作細節", "全部只寫大姐姐的名字和住址", "故意把故事的結局刪掉不寫", "用很多數字統計雨傘的價錢"],
+        answer: 0,
+        explanation: "課本 L08 教我們「詳細描寫人物的連續動作細節」（例如慢慢走過去、倒退回來、打開背包拿出雨傘），能讓故事更生動！",
+        unlockOrnament: 5, unlockColor: "#fb923c"
+      },
+
+      // --- 數學 6 題 ---
+      {
+        id: 6, subject: "數學", unit: "第6單元 分數",
+        question: '一條鹹蛋糕平分成 8 份，9 份合起來是幾條鹹蛋糕？（也就是 9 個 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 條是多少條？）',
+        options: [
+          '<span class="frac"><span class="num">8</span><span class="den">9</span></span> 條',
+          '<span class="frac"><span class="num">9</span><span class="den">8</span></span> 條',
+          '<span class="frac"><span class="num">1</span><span class="den">9</span></span> 條',
+          "8 條"
+        ],
+        answer: 1,
+        explanation: '1 份是 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 條，9 個 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 條累加起來就是 <span class="frac"><span class="num">9</span><span class="den">8</span></span> 條喔！',
+        unlockOrnament: 6, unlockColor: null
+      },
+      {
+        id: 7, subject: "數學", unit: "第7單元 數量關係",
+        question: "觀察這組數字的規律：1、5、9、13、（　）、21、25，請問括號裡應該填入哪一個數字？",
+        options: ["15", "16", "17", "19"],
+        answer: 2,
+        explanation: "相鄰兩個數之間都是「＋4」（1＋4＝5，5＋4＝9，9＋4＝13），所以 13＋4＝17！",
+        unlockOrnament: 7, unlockColor: null
+      },
+      {
+        id: 8, subject: "數學", unit: "第8單元 整數四則",
+        question: "佳佳有 74 元，小柔有 90 元，兩個人的錢合起來剛好可以買 4 張相同的聖誕明信片。請問 1 張明信片賣幾元？",
+        options: ["36 元", "41 元", "44 元", "164 元"],
+        answer: 1,
+        explanation: "先算兩人合起來共有幾元：74＋90＝164 元，再除以 4 張：164÷4＝41 元！",
+        unlockOrnament: 8, unlockColor: null
+      },
+      {
+        id: 9, subject: "數學", unit: "第9單元 小數",
+        question: "計算一位小數加法「1.4 ＋ 2」時，下面哪一個答案才是正確的？",
+        options: ["1.6", "3.4", "3.6", "2.14"],
+        answer: 1,
+        explanation: "寫直式時，「2」是個位數，要對齊「1.4」的個位數字「1」，所以 1.4＋2＝3.4！",
+        unlockOrnament: 9, unlockColor: null
+      },
+      {
+        id: 10, subject: "數學", unit: "第10單元 長度",
+        question: "學校操場跑道 1 圈是 200 公尺，小勳參加了「3 公里」的親子路跑，請問 3 公里等於幾公尺？",
+        options: ["30 公尺", "300 公尺", "3000 公尺", "30000 公尺"],
+        answer: 2,
+        explanation: "1 公里（km）＝ 1000 公尺（m），所以 3 公里就是 3 個 1000 公尺，也就是 3000 公尺！",
+        unlockOrnament: 10, unlockColor: null
+      },
+      {
+        id: 11, subject: "數學", unit: "第8單元 併式計算",
+        question: "火車上原有 145 個人，到站後有 39 個人上車，有 12 個人下車。算式「145 ＋ 39 － 12」算出現在火車上有幾個人？",
+        options: ["162 個人", "172 個人", "184 個人", "196 個人"],
+        answer: 1,
+        explanation: "只有加減的算式要由左而右一步步算：先算 145＋39＝184，再算 184－12＝172 個人！",
+        unlockOrnament: 11, unlockColor: null
+      },
+
+      // --- 社會 6 題 ---
+      {
+        id: 12, subject: "社會", unit: "3-1 傳統信仰與生活",
+        question: "社會課本介紹臺中市大甲區每年都會舉辦「媽祖繞境」活動，相傳這樣做的主要目的是什麼？",
+        options: ["比賽誰走得比較快", "保佑地方一切平安", "慶祝火車站落成", "推銷大甲的芋頭"],
+        answer: 1,
+        explanation: "大甲媽祖繞境是家鄉重要的傳統信仰活動，相傳可以保佑地方一切平安！",
+        unlockOrnament: 12, unlockColor: null
+      },
+      {
+        id: 13, subject: "社會", unit: "3-2 老街與生活",
+        question: "同學們參加新北市「三峽老街」的導覽活動時，能看到或體驗到哪些在地特色？",
+        options: ["三峽祖師廟、金牛角麵包與藍染體驗", "阿里山小火車與高山茶", "淡水紅毛城與阿給", "鹿港摸乳巷與蚵仔煎"],
+        answer: 0,
+        explanation: "三峽老街有兩百多年歷史的三峽祖師廟與特色建築外觀，還有金牛角麵包和藍染體驗活動！",
+        unlockOrnament: 13, unlockColor: null
+      },
+      {
+        id: 14, subject: "社會", unit: "4-2 原住民族的祭典",
+        question: "在「卑南族」的大獵祭結束後，婦女與小孩會迎接男子回來，並為他們戴上什麼以表達尊敬與情誼？",
+        options: ["稻草帽", "花環", "羽毛披風", "貝殼項鍊"],
+        answer: 1,
+        explanation: "卑南族會為狩獵歸來的男子戴上「花環」，表達尊敬與情誼，而且花環愈多層代表地位愈崇高！",
+        unlockOrnament: 14, unlockColor: null
+      },
+      {
+        id: 15, subject: "社會", unit: "4-3 現代的節日",
+        question: "下面哪一個「現代節日」與日期的配對是完全正確的？",
+        options: ["兒童節：國曆 4 月 4 日", "青年節：國曆 5 月 1 日", "母親節：國曆 8 月 8 日", "父親節：國曆 5 月第二個星期日"],
+        answer: 0,
+        explanation: "兒童節是國曆 4 月 4 日！青年節是 3 月 29 日，母親節是 5 月第二個星期日，父親節是 8 月 8 日。",
+        unlockOrnament: 15, unlockColor: null
+      },
+      {
+        id: 16, subject: "社會", unit: "4-1 家鄉的新年",
+        question: "社會課本介紹家鄉居民過新年有各種活動，請問東南亞新住民朋友在「四月」過年時，會透過什麼活動給予對方祝福？",
+        options: ["互相潑水", "放天燈", "戴花環", "吃金牛角"],
+        answer: 0,
+        explanation: "東南亞（如泰國、緬甸等）的四月新年會透過相互潑水給予對方祝福，慶祝新年的到來！",
+        unlockOrnament: 16, unlockColor: null
+      },
+      {
+        id: 17, subject: "社會", unit: "4-2 原住民族祭典對照",
+        question: "關於原住民族的傳統祭典，下面哪一項配對是正確的？",
+        options: [
+          "邵族：國曆 4 月「播種祭」，祈求作物順利成長、豐收",
+          "阿美族：國曆 12 月「大獵祭」，感謝上天恩賜",
+          "太魯閣族：國曆 4 月「豐年祭」，祈求明年豐收",
+          "卑南族：國曆 7 月「播種祭」，讓小朋友第一個播種"
+        ],
+        answer: 0,
+        explanation: "邵族在春季（國曆 4 月）舉行「播種祭」；阿美族豐年祭在 7～9 月；太魯閣族感恩祭在 10 月；卑南族大獵祭在 12 月！",
+        unlockOrnament: 17, unlockColor: null
+      }
+    ];
+
+    // =========================================================
+    // 2. 18 種內嵌 SVG 裝飾品 (彩色版 + 黑白著色線稿版)
+    // =========================================================
+    const ORNAMENTS = [
+      { id: 0, name: "伯利恆星星",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40,6 49,28 73,29 54,44 61,68 40,54 19,68 26,44 7,29 31,28" fill="#ffd43b" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="40" r="8" fill="#fffbeb" opacity="0.75"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40,6 49,28 73,29 54,44 61,68 40,54 19,68 26,44 7,29 31,28" fill="#ffffff" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="40" r="8" fill="#ffffff" stroke="#111111" stroke-width="2"/></svg>` },
+      { id: 1, name: "紅金聖誕球",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="33" y="8" width="14" height="9" rx="2" fill="#f59e0b"/><circle cx="40" cy="45" r="25" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/><path d="M18 39 Q40 49 62 39" fill="none" stroke="#fde047" stroke-width="4"/><path d="M17 50 Q40 60 63 50" fill="none" stroke="#fde047" stroke-width="3"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="33" y="8" width="14" height="9" rx="2" fill="#ffffff" stroke="#111111" stroke-width="2.5"/><circle cx="40" cy="45" r="25" fill="#ffffff" stroke="#111111" stroke-width="3"/><path d="M18 39 Q40 49 62 39" fill="none" stroke="#111111" stroke-width="2.5"/><path d="M17 50 Q40 60 63 50" fill="none" stroke="#111111" stroke-width="2.5"/></svg>` },
+      { id: 2, name: "冰雪藍球",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="33" y="8" width="14" height="9" rx="2" fill="#cbd5e1"/><circle cx="40" cy="45" r="25" fill="#0284c7" stroke="#075985" stroke-width="2.5"/><path d="M40 31 V59 M28 38 L52 52 M52 38 L28 52" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="33" y="8" width="14" height="9" rx="2" fill="#ffffff" stroke="#111111" stroke-width="2.5"/><circle cx="40" cy="45" r="25" fill="#ffffff" stroke="#111111" stroke-width="3"/><path d="M40 31 V59 M28 38 L52 52 M52 38 L28 52" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+      { id: 3, name: "拐杖糖果",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M48 66 V28 A12 12 0 0 0 24 28" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/><path d="M48 66 V28 A12 12 0 0 0 24 28" fill="none" stroke="#dc2626" stroke-width="12" stroke-dasharray="8 8"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M48 66 V28 A12 12 0 0 0 24 28" fill="none" stroke="#111111" stroke-width="14" stroke-linecap="round"/><path d="M48 66 V28 A12 12 0 0 0 24 28" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/><path d="M48 66 V28 A12 12 0 0 0 24 28" fill="none" stroke="#111111" stroke-width="9" stroke-dasharray="3 10"/></svg>` },
+      { id: 4, name: "金色鈴鐺",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M22 52 Q24 22 40 20 Q56 22 58 52 L64 60 H16 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="63" r="5" fill="#d97706"/><path d="M30 20 Q40 12 50 20" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M22 52 Q24 22 40 20 Q56 22 58 52 L64 60 H16 Z" fill="#ffffff" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="63" r="5" fill="#ffffff" stroke="#111111" stroke-width="2.5"/><path d="M30 20 Q40 12 50 20" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/></svg>` },
+      { id: 5, name: "薑餅小人",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="12" fill="#b45309" stroke="#78350f" stroke-width="2"/><path d="M20 38 H60 L53 45 L56 68 H44 L40 55 L36 68 H24 L27 45 Z" fill="#b45309" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="22" r="2" fill="#fff"/><circle cx="44" cy="22" r="2" fill="#fff"/><path d="M35 28 Q40 32 45 28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="43" r="2.5" fill="#ef4444"/><circle cx="40" cy="51" r="2.5" fill="#22c55e"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="12" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><path d="M20 38 H60 L53 45 L56 68 H44 L40 55 L36 68 H24 L27 45 Z" fill="#ffffff" stroke="#111111" stroke-width="2.8" stroke-linejoin="round"/><circle cx="36" cy="22" r="2" fill="#111"/><circle cx="44" cy="22" r="2" fill="#111"/><path d="M35 28 Q40 32 45 28" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="43" r="2.5" fill="#fff" stroke="#111" stroke-width="1.8"/><circle cx="40" cy="51" r="2.5" fill="#fff" stroke="#111" stroke-width="1.8"/></svg>` },
+      { id: 6, name: "紅紅聖誕襪",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M28 16 H52 V48 Q52 62 35 64 H24 Q14 64 14 55 Q14 47 28 47 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/><rect x="25" y="12" width="30" height="11" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M28 16 H52 V48 Q52 62 35 64 H24 Q14 64 14 55 Q14 47 28 47 Z" fill="#ffffff" stroke="#111111" stroke-width="3"/><rect x="25" y="12" width="30" height="11" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.8"/></svg>` },
+      { id: 7, name: "微笑小雪人",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="54" r="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><circle cx="40" cy="31" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><rect x="28" y="16" width="24" height="5" rx="2" fill="#1e293b"/><rect x="32" y="7" width="16" height="10" rx="2" fill="#1e293b"/><circle cx="36" cy="29" r="2" fill="#1e293b"/><circle cx="44" cy="29" r="2" fill="#1e293b"/><polygon points="40,32 50,34 40,36" fill="#f97316"/><path d="M29 41 H51" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="54" r="16" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><circle cx="40" cy="31" r="12" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><rect x="28" y="16" width="24" height="5" rx="2" fill="#ffffff" stroke="#111111" stroke-width="2.2"/><rect x="32" y="7" width="16" height="10" rx="2" fill="#ffffff" stroke="#111111" stroke-width="2.2"/><circle cx="36" cy="29" r="2" fill="#111"/><circle cx="44" cy="29" r="2" fill="#111"/><polygon points="40,32 50,34 40,36" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M29 41 H51" stroke="#111111" stroke-width="3" stroke-linecap="round"/></svg>` },
+      { id: 8, name: "紅絲帶禮物",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="28" width="48" height="38" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><rect x="35" y="28" width="10" height="38" fill="#fde047"/><rect x="16" y="42" width="48" height="10" fill="#fde047"/><path d="M40 28 C28 16 20 24 34 28 C46 24 52 16 40 28" fill="#fde047" stroke="#ca8a04" stroke-width="2"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="28" width="48" height="38" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><rect x="35" y="28" width="10" height="38" fill="#ffffff" stroke="#111111" stroke-width="2"/><rect x="16" y="42" width="48" height="10" fill="#ffffff" stroke="#111111" stroke-width="2"/><path d="M40 28 C28 16 20 24 34 28 C46 24 52 16 40 28" fill="#ffffff" stroke="#111111" stroke-width="2.5"/></svg>` },
+      { id: 9, name: "綠緞帶禮物",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="30" width="44" height="36" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><rect x="35" y="30" width="10" height="36" fill="#f87171"/><rect x="18" y="43" width="44" height="10" fill="#f87171"/><path d="M40 30 C28 18 22 25 35 30 C48 25 52 18 40 30" fill="#f87171" stroke="#b91c1c" stroke-width="2"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="30" width="44" height="36" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><rect x="35" y="30" width="10" height="36" fill="#ffffff" stroke="#111111" stroke-width="2"/><rect x="18" y="43" width="44" height="10" fill="#ffffff" stroke="#111111" stroke-width="2"/><path d="M40 30 C28 18 22 25 35 30 C48 25 52 18 40 30" fill="#ffffff" stroke="#111111" stroke-width="2.5"/></svg>` },
+      { id: 10, name: "可愛小麋鹿",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M26 24 L20 10 M24 18 L15 17 M54 24 L60 10 M56 18 L65 17" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="44" r="18" fill="#a16207" stroke="#713f12" stroke-width="2"/><circle cx="33" cy="40" r="2.5" fill="#0f172a"/><circle cx="47" cy="40" r="2.5" fill="#0f172a"/><circle cx="40" cy="48" r="5" fill="#dc2626"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M26 24 L20 10 M24 18 L15 17 M54 24 L60 10 M56 18 L65 17" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="44" r="18" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><circle cx="33" cy="40" r="2.5" fill="#111"/><circle cx="47" cy="40" r="2.5" fill="#111"/><circle cx="40" cy="48" r="5" fill="#ffffff" stroke="#111111" stroke-width="2"/></svg>` },
+      { id: 11, name: "結晶雪花",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"><line x1="40" y1="10" x2="40" y2="70"/><line x1="14" y1="25" x2="66" y2="55"/><line x1="66" y1="25" x2="14" y2="55"/><path d="M33 18 L40 25 L47 18 M33 62 L40 55 L47 62" fill="none"/></g><circle cx="40" cy="40" r="6" fill="#7dd3fc"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g stroke="#111111" stroke-width="3.2" stroke-linecap="round"><line x1="40" y1="10" x2="40" y2="70"/><line x1="14" y1="25" x2="66" y2="55"/><line x1="66" y1="25" x2="14" y2="55"/><path d="M33 18 L40 25 L47 18 M33 62 L40 55 L47 62" fill="none"/></g><circle cx="40" cy="40" r="6" fill="#ffffff" stroke="#111111" stroke-width="2.2"/></svg>` },
+      { id: 12, name: "聖誕花圈",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="42" r="22" fill="none" stroke="#15803d" stroke-width="12"/><circle cx="40" cy="42" r="22" fill="none" stroke="#22c55e" stroke-width="6" stroke-dasharray="6 6"/><circle cx="40" cy="20" r="5" fill="#dc2626"/><circle cx="33" cy="22" r="4" fill="#ef4444"/><circle cx="47" cy="22" r="4" fill="#ef4444"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="42" r="25" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><circle cx="40" cy="42" r="13" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><circle cx="40" cy="20" r="5" fill="#ffffff" stroke="#111111" stroke-width="2"/><circle cx="33" cy="22" r="4" fill="#ffffff" stroke="#111111" stroke-width="2"/><circle cx="47" cy="22" r="4" fill="#ffffff" stroke="#111111" stroke-width="2"/></svg>` },
+      { id: 13, name: "聖誕老公公",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><path d="M22 44 Q22 68 40 68 Q58 68 58 44 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M22 34 L40 10 L58 34 Z" fill="#dc2626"/><rect x="20" y="31" width="40" height="7" rx="3" fill="#ffffff"/><circle cx="40" cy="10" r="5" fill="#ffffff"/><circle cx="34" cy="40" r="2" fill="#1e293b"/><circle cx="46" cy="40" r="2" fill="#1e293b"/><circle cx="40" cy="44" r="3" fill="#ef4444"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="18" fill="#ffffff" stroke="#111111" stroke-width="2.6"/><path d="M22 44 Q22 68 40 68 Q58 68 58 44 Z" fill="#ffffff" stroke="#111111" stroke-width="2.6"/><path d="M22 34 L40 10 L58 34 Z" fill="#ffffff" stroke="#111111" stroke-width="2.6"/><rect x="20" y="31" width="40" height="7" rx="3" fill="#ffffff" stroke="#111111" stroke-width="2.2"/><circle cx="40" cy="10" r="5" fill="#ffffff" stroke="#111111" stroke-width="2.2"/><circle cx="34" cy="40" r="2" fill="#111"/><circle cx="46" cy="40" r="2" fill="#111"/><circle cx="40" cy="44" r="3" fill="#fff" stroke="#111" stroke-width="1.8"/></svg>` },
+      { id: 14, name: "閃亮彩燈串",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M8 28 Q40 48 72 28" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="20" cy="36" r="7" fill="#ef4444"/><circle cx="40" cy="42" r="7" fill="#facc15"/><circle cx="60" cy="36" r="7" fill="#38bdf8"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M8 28 Q40 48 72 28" fill="none" stroke="#111111" stroke-width="3"/><circle cx="20" cy="36" r="7" fill="#ffffff" stroke="#111111" stroke-width="2.5"/><circle cx="40" cy="42" r="7" fill="#ffffff" stroke="#111111" stroke-width="2.5"/><circle cx="60" cy="36" r="7" fill="#ffffff" stroke="#111111" stroke-width="2.5"/></svg>` },
+      { id: 15, name: "蝴蝶結小天使",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="22" cy="42" rx="12" ry="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/><ellipse cx="58" cy="42" rx="12" ry="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/><path d="M28 66 L40 36 L52 66 Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/><circle cx="40" cy="28" r="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><ellipse cx="40" cy="14" rx="9" ry="3" fill="none" stroke="#facc15" stroke-width="3"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="22" cy="42" rx="12" ry="8" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><ellipse cx="58" cy="42" rx="12" ry="8" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><path d="M28 66 L40 36 L52 66 Z" fill="#ffffff" stroke="#111111" stroke-width="2.6"/><circle cx="40" cy="28" r="10" fill="#ffffff" stroke="#111111" stroke-width="2.6"/><ellipse cx="40" cy="14" rx="9" ry="3" fill="none" stroke="#111111" stroke-width="2.5"/></svg>` },
+      { id: 16, name: "熱呼呼可可",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M54 34 H62 A6 6 0 0 1 62 50 H54" fill="none" stroke="#dc2626" stroke-width="4"/><rect x="20" y="30" width="35" height="32" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/><ellipse cx="37.5" cy="30" rx="17.5" ry="5" fill="#78350f"/><circle cx="33" cy="29" r="4" fill="#ffffff"/><circle cx="42" cy="29" r="4" fill="#ffffff"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M54 34 H62 A6 6 0 0 1 62 50 H54" fill="none" stroke="#111111" stroke-width="3.2"/><rect x="20" y="30" width="35" height="32" rx="5" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><ellipse cx="37.5" cy="30" rx="17.5" ry="5" fill="#ffffff" stroke="#111111" stroke-width="2.2"/><circle cx="33" cy="29" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.8"/><circle cx="42" cy="29" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.8"/></svg>` },
+      { id: 17, name: "聖誕小雪橇",
+        svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M16 46 H58 L52 30 H22 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/><path d="M12 58 H62 Q68 58 68 50" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/><line x1="26" y1="46" x2="26" y2="58" stroke="#facc15" stroke-width="4"/><line x1="50" y1="46" x2="50" y2="58" stroke="#facc15" stroke-width="4"/></svg>`,
+        lineSvg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M16 46 H58 L52 30 H22 Z" fill="#ffffff" stroke="#111111" stroke-width="2.8"/><path d="M12 58 H62 Q68 58 68 50" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/><line x1="26" y1="46" x2="26" y2="58" stroke="#111111" stroke-width="3"/><line x1="50" y1="46" x2="50" y2="58" stroke="#111111" stroke-width="3"/></svg>` }
+    ];
+
+    const COLORS = [
+      { hex: "#22c55e", name: "聖誕綠", defaultUnlocked: true },
+      { hex: "#ffffff", name: "雪花白", defaultUnlocked: true },
+      { hex: "#78350f", name: "樹幹棕", defaultUnlocked: true },
+      { hex: "#f5b700", name: "閃亮金", defaultUnlocked: false },
+      { hex: "#ef4444", name: "聖誕紅", defaultUnlocked: false },
+      { hex: "#38bdf8", name: "冰雪藍", defaultUnlocked: false },
+      { hex: "#fb7185", name: "糖果粉", defaultUnlocked: false },
+      { hex: "#a855f7", name: "夢幻紫", defaultUnlocked: false },
+      { hex: "#fb923c", name: "暖暖橘", defaultUnlocked: false }
+    ];
+
+    const state = {
+      activeSubject: "全部",
+      currentQId: 0,
+      solvedIds: new Set(),
+      unlockedOrnaments: new Set(),
+      unlockedColors: new Set(COLORS.filter(c => c.defaultUnlocked).map(c => c.hex)),
+      toolMode: "move",
+      activeColor: "#22c55e",
+      brushSize: 12,
+      placedStickers: [],
+      selectedStickerUid: null,
+      drawHistory: []
+    };
+
+    const qNav = document.getElementById("qNav");
+    const subjectBadge = document.getElementById("subjectBadge");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const ornamentGrid = document.getElementById("ornamentGrid");
+    const colorPalette = document.getElementById("colorPalette");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const telemetryPill = document.getElementById("telemetryPill");
+
+    // 學習行為追蹤：每題停留時間、嘗試次數、一次答對、秒猜偵測
+    const qMetrics = QUESTIONS.map(q => ({
+      id: q.id,
+      subject: q.subject,
+      unit: q.unit,
+      attempts: 0,
+      firstTryCorrect: false,
+      totalMs: 0,
+      firstClickMs: null,
+      isFastGuess: false,
+      solved: false
+    }));
+    let activeTimerQId = null;
+    let activeTimerStart = null;
+    let lastSyncStatus = "待同步";
+
+    function pauseQuestionTimer() {
+      if (activeTimerQId !== null && activeTimerStart !== null) {
+        const m = qMetrics[activeTimerQId];
+        if (!m.solved) {
+          m.totalMs += Math.max(0, Date.now() - activeTimerStart);
+        }
+      }
+      activeTimerStart = null;
+    }
+
+    function startQuestionTimer(qId) {
+      pauseQuestionTimer();
+      activeTimerQId = qId;
+      activeTimerStart = qMetrics[qId].solved ? null : Date.now();
+    }
+
+    function computeTelemetryPayload(latestQId) {
+      const attempted = qMetrics.filter(m => m.attempts > 0);
+      const solvedList = qMetrics.filter(m => m.solved);
+      const totalClicks = qMetrics.reduce((acc, m) => acc + m.attempts, 0);
+      const firstTryCount = solvedList.filter(m => m.firstTryCorrect).length;
+      const fastGuessCount = attempted.filter(m => m.isFastGuess).length;
+      const multiWrongCount = attempted.filter(m => m.attempts >= 3).length;
+
+      const firstTryAccuracy = attempted.length ? Math.round((firstTryCount / attempted.length) * 100) : 0;
+      const clickAccuracy = totalClicks ? Math.round((solvedList.length / totalClicks) * 100) : 0;
+      const rawGuess = attempted.length
+        ? Math.min(100, Math.round(((fastGuessCount * 1.5 + multiWrongCount * 1.0) / attempted.length) * 50))
+        : 0;
+
+      let guessLevel = "🟢 認真作答";
+      if (rawGuess >= 55) guessLevel = "🔴 疑似亂猜";
+      else if (rawGuess >= 25) guessLevel = "🟡 偶爾搶快";
+
+      const totalTimeSec = Number((qMetrics.reduce((acc, m) => acc + m.totalMs, 0) / 1000).toFixed(1));
+      const avgTimeSec = attempted.length ? Number((totalTimeSec / attempted.length).toFixed(1)) : 0;
+
+      const detailSummary = attempted
+        .map(m => `Q${m.id + 1}:${(m.totalMs / 1000).toFixed(1)}s(${m.attempts}次${m.isFastGuess ? ",快猜" : ""})`)
+        .join(" | ");
+
+      const lq = latestQId !== null && latestQId !== undefined ? qMetrics[latestQId] : null;
+      return {
+        student: studentSelect.value || "未選擇座號",
+        solvedCount: solvedList.length,
+        totalQuestions: QUESTIONS.length,
+        firstTryAccuracy,
+        clickAccuracy,
+        guessScore: rawGuess,
+        guessLevel,
+        fastGuessCount,
+        multiWrongCount,
+        avgTimeSec,
+        totalTimeSec,
+        detailSummary,
+        stateJson: buildStateJson(),
+        latestQuestion: lq ? {
+          id: lq.id,
+          subject: lq.subject,
+          unit: lq.unit,
+          timeSec: Number((lq.totalMs / 1000).toFixed(1)),
+          attempts: lq.attempts,
+          firstTryCorrect: lq.firstTryCorrect,
+          isFastGuess: lq.isFastGuess
+        } : null
+      };
+    }
+
+    function updateTelemetryUI() {
+      const p = computeTelemetryPayload(null);
+      const stu = studentSelect.value;
+      const accText = p.solvedCount > 0 ? `一次答對率 ${p.firstTryAccuracy}%｜${p.guessLevel}` : "答對率 --%";
+      const syncText = !stu ? "☁️ 未選座號" : `☁️ ${lastSyncStatus}`;
+      telemetryPill.textContent = `${accText}｜${syncText}`;
+    }
+
+    async function syncToGAS(latestQId, manual = false) {
+      const stu = studentSelect.value;
+      if (!stu) {
+        if (manual) showToast("⚠️ 請先選擇你的「班級座號姓名」再同步喔！");
+        updateTelemetryUI();
+        return;
+      }
+      const payload = computeTelemetryPayload(latestQId);
+      lastSyncStatus = "同步中...";
+      updateTelemetryUI();
+
+      // 模式一：Google Apps Script 內嵌 Web App (google.script.run)
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(() => {
+            lastSyncStatus = "已同步試算表";
+            updateTelemetryUI();
+            if (manual) showToast("✅ 作答紀錄已同步至老師的 Google 試算表！");
+          })
+          .withFailureHandler(() => {
+            lastSyncStatus = "同步失敗";
+            updateTelemetryUI();
+            if (manual) showToast("❌ GAS 同步失敗，請稍後再試");
+          })
+          .saveQuizTelemetry(payload);
+        return;
+      }
+
+      // 模式二：本機/外部靜態網頁透過 GAS_WEB_APP_URL
+      if (GAS_WEB_APP_URL) {
+        try {
+          await fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          lastSyncStatus = "已送出同步";
+          updateTelemetryUI();
+          if (manual) showToast("✅ 已送出作答紀錄至 Google 試算表！");
+        } catch (err) {
+          lastSyncStatus = "同步失敗";
+          updateTelemetryUI();
+          if (manual) showToast("❌ 連線失敗，請檢查網路或 GAS 網址");
+        }
+        return;
+      }
+
+      // 尚未設定 GAS 時（本機離線狀態），儲存至 localStorage 並顯示狀態
+      try {
+        localStorage.setItem(`xmas_quiz_telemetry_${stu}`, JSON.stringify(payload));
+      } catch (_) {}
+      lastSyncStatus = "本機已暫存(待接GAS)";
+      updateTelemetryUI();
+      if (manual) showToast("💾 本機已計算完成（尚未設定 GAS_WEB_APP_URL，請見 GAS部署說明.md）");
+    }
+
+    let autoSaveTimer = null;
+    function scheduleAutoSave() {
+      if (!studentSelect.value) return;
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        syncToGAS(null);
+      }, 2200);
+    }
+
+    function buildStateJson() {
+      let drawDataUrl = "";
+      try {
+        const tmp = drawCanvas.toDataURL("image/png");
+        if (tmp.length < 40000) drawDataUrl = tmp;
+      } catch (_) {}
+      return JSON.stringify({
+        solvedIds: Array.from(state.solvedIds),
+        qMetrics: qMetrics.map(m => ({
+          id: m.id,
+          attempts: m.attempts,
+          firstTryCorrect: m.firstTryCorrect,
+          totalMs: m.totalMs,
+          firstClickMs: m.firstClickMs,
+          isFastGuess: m.isFastGuess,
+          solved: m.solved
+        })),
+        placedStickers: state.placedStickers,
+        wishText: document.getElementById("wishText").value,
+        drawDataUrl
+      });
+    }
+
+    function applyLoadedState(saved) {
+      if (!saved || !Array.isArray(saved.solvedIds)) return false;
+      state.solvedIds = new Set(saved.solvedIds);
+      state.unlockedOrnaments = new Set();
+      state.unlockedColors = new Set(COLORS.filter(c => c.defaultUnlocked).map(c => c.hex));
+
+      saved.solvedIds.forEach(qId => {
+        const q = QUESTIONS[qId];
+        if (q) {
+          state.unlockedOrnaments.add(q.unlockOrnament);
+          if (q.unlockColor) state.unlockedColors.add(q.unlockColor);
+        }
+      });
+
+      if (Array.isArray(saved.qMetrics)) {
+        saved.qMetrics.forEach(sm => {
+          const target = qMetrics[sm.id];
+          if (target) {
+            target.attempts = sm.attempts || 0;
+            target.firstTryCorrect = !!sm.firstTryCorrect;
+            target.totalMs = sm.totalMs || 0;
+            target.firstClickMs = sm.firstClickMs ?? null;
+            target.isFastGuess = !!sm.isFastGuess;
+            target.solved = !!sm.solved;
+          }
+        });
+      }
+
+      if (Array.isArray(saved.placedStickers)) {
+        state.placedStickers = saved.placedStickers;
+        stickerUidCounter = saved.placedStickers.reduce((mx, s) => Math.max(mx, s.uid || 0), 0) + 1;
+      }
+      if (typeof saved.wishText === "string" && saved.wishText.trim()) {
+        document.getElementById("wishText").value = saved.wishText;
+      }
+
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      if (saved.drawDataUrl) {
+        loadImage(saved.drawDataUrl).then(img => {
+          drawCtx.drawImage(img, 0, 0, drawCanvas.width, drawCanvas.height);
+        }).catch(() => {});
+      }
+
+      const firstUnsolved = QUESTIONS.find(q => !state.solvedIds.has(q.id));
+      state.currentQId = firstUnsolved ? firstUnsolved.id : 0;
+
+      updateProgressUI();
+      updateTelemetryUI();
+      renderQuiz();
+      renderOrnaments();
+      renderPalette();
+      renderStickers();
+      return true;
+    }
+
+    async function loadProgressFromGAS(stu, manual = false) {
+      if (!stu) {
+        if (manual) showToast("⚠️ 請先選擇你的「班級座號姓名」再載入喔！");
+        return;
+      }
+      lastSyncStatus = "載入進度中...";
+      updateTelemetryUI();
+
+      // 模式一：GAS Web App (google.script.run)
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.success && res.found && res.state) {
+              applyLoadedState(res.state);
+              lastSyncStatus = "已載回雲端進度";
+              updateTelemetryUI();
+              showToast(`📥 已從雲端載回「${stu}」進度（已完成 ${state.solvedIds.size} / ${QUESTIONS.length} 題）！`);
+            } else {
+              lastSyncStatus = "尚無雲端存檔";
+              updateTelemetryUI();
+              if (manual) showToast("📭 雲端目前還沒有你的存檔，可以直接開始作答喔！");
+            }
+          })
+          .withFailureHandler(() => {
+            lastSyncStatus = "載入失敗";
+            updateTelemetryUI();
+            if (manual) showToast("❌ 載入雲端進度失敗，請稍後再試");
+          })
+          .loadStudentProgress(stu);
+        return;
+      }
+
+      // 模式二：本機 localStorage 備援
+      try {
+        const raw = localStorage.getItem(`xmas_quiz_telemetry_${stu}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const stateObj = parsed.stateJson ? JSON.parse(parsed.stateJson) : null;
+          if (stateObj && applyLoadedState(stateObj)) {
+            lastSyncStatus = "已載回本機存檔";
+            updateTelemetryUI();
+            showToast(`💾 已載回「${stu}」本機暫存進度（${state.solvedIds.size} / ${QUESTIONS.length} 題）！`);
+            return;
+          }
+        }
+      } catch (_) {}
+      lastSyncStatus = "尚無存檔";
+      updateTelemetryUI();
+      if (manual) showToast("📭 目前還沒有你的進度存檔喔！");
+    }
+
+    document.getElementById("loadGasBtn").addEventListener("click", () => loadProgressFromGAS(studentSelect.value, true));
+    document.getElementById("syncGasBtn").addEventListener("click", () => syncToGAS(null, true));
+    const canvasStage = document.getElementById("canvasStage");
+    const bgCanvas = document.getElementById("bgCanvas");
+    const drawCanvas = document.getElementById("drawCanvas");
+    const stickerLayer = document.getElementById("stickerLayer");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function svgToDataUrl(svgStr) {
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+    }
+
+    // 彩色樹底圖
+    function drawTreeBase(ctx, w, h, isColoring = false) {
+      if (isColoring) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        // 著色框
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 4 * (w / 600);
+        ctx.strokeRect(14 * (w / 600), 14 * (w / 600), w - 28 * (w / 600), h - 28 * (w / 600));
+
+        // 著色版雪地線
+        ctx.beginPath();
+        ctx.moveTo(14 * (w / 600), h * 0.85);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.79, w - 14 * (w / 600), h * 0.86);
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 3 * (w / 600);
+        ctx.stroke();
+
+        // 著色版樹幹
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(w * 0.44, h * 0.74, w * 0.12, h * 0.13, 6 * (w / 600));
+        ctx.fill();
+        ctx.stroke();
+
+        // 著色版三層聖誕樹（純白底＋黑色粗線稿）
+        const layers = [
+          { topY: 0.44, botY: 0.76, halfW: 0.34 },
+          { topY: 0.28, botY: 0.55, halfW: 0.27 },
+          { topY: 0.14, botY: 0.36, halfW: 0.19 }
+        ];
+        layers.forEach(L => {
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#111111";
+          ctx.lineWidth = 4.5 * (w / 600);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5, h * L.topY);
+          ctx.quadraticCurveTo(w * (0.5 + L.halfW * 0.55), h * ((L.topY + L.botY) / 2), w * (0.5 + L.halfW), h * L.botY);
+          ctx.quadraticCurveTo(w * 0.5, h * (L.botY + 0.03), w * (0.5 - L.halfW), h * L.botY);
+          ctx.quadraticCurveTo(w * (0.5 - L.halfW * 0.55), h * ((L.topY + L.botY) / 2), w * 0.5, h * L.topY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+        return;
+      }
+
+      // 彩色夜空漸層
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#0b1a2e");
+      sky.addColorStop(0.7, "#163354");
+      sky.addColorStop(1, "#1e4469");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255, 250, 205, 0.7)";
+      [[60,70,2.5],[140,45,2],[510,80,3],[440,140,2],[90,190,2],[540,230,2.5],[70,320,1.8],[520,380,2]].forEach(([x,y,r]) => {
+        ctx.beginPath();
+        ctx.arc(x * (w/600), y * (h/750), r * (w/600), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = "#eef6ff";
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.85);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.79, w, h * 0.86);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#7c4a2d";
+      ctx.strokeStyle = "#4a2a17";
+      ctx.lineWidth = 4 * (w/600);
+      ctx.beginPath();
+      ctx.roundRect(w * 0.44, h * 0.74, w * 0.12, h * 0.13, 6 * (w/600));
+      ctx.fill();
+      ctx.stroke();
+
+      const layers = [
+        { topY: 0.44, botY: 0.76, halfW: 0.34, fill: "#1f6f54" },
+        { topY: 0.28, botY: 0.55, halfW: 0.27, fill: "#237e5f" },
+        { topY: 0.14, botY: 0.36, halfW: 0.19, fill: "#29916d" }
+      ];
+      layers.forEach(L => {
+        ctx.fillStyle = L.fill;
+        ctx.strokeStyle = "#a7f3d0";
+        ctx.lineWidth = 3.5 * (w/600);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, h * L.topY);
+        ctx.quadraticCurveTo(w * (0.5 + L.halfW * 0.55), h * ((L.topY + L.botY) / 2), w * (0.5 + L.halfW), h * L.botY);
+        ctx.quadraticCurveTo(w * 0.5, h * (L.botY + 0.03), w * (0.5 - L.halfW), h * L.botY);
+        ctx.quadraticCurveTo(w * (0.5 - L.halfW * 0.55), h * ((L.topY + L.botY) / 2), w * 0.5, h * L.topY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+
+    drawTreeBase(bgCanvas.getContext("2d"), bgCanvas.width, bgCanvas.height, false);
+
+    function getFilteredQuestions() {
+      return state.activeSubject === "全部" ? QUESTIONS : QUESTIONS.filter(q => q.subject === state.activeSubject);
+    }
+
+    function updateProgressUI() {
+      const count = state.solvedIds.size;
+      progressText.textContent = `已完成 ${count} / ${QUESTIONS.length} 題`;
+      progressBar.style.width = `${(count / QUESTIONS.length) * 100}%`;
+    }
+
+    function renderQNav() {
+      const list = getFilteredQuestions();
+      qNav.innerHTML = "";
+      list.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot";
+        if (q.id === state.currentQId) btn.classList.add("current");
+        if (state.solvedIds.has(q.id)) btn.classList.add("solved");
+        btn.textContent = idx + 1;
+        btn.title = `${q.subject} - ${q.unit}`;
+        btn.addEventListener("click", () => {
+          state.currentQId = q.id;
+          renderQuiz();
+        });
+        qNav.appendChild(btn);
+      });
+    }
+
+    function renderQuiz() {
+      renderQNav();
+      const q = QUESTIONS[state.currentQId];
+      subjectBadge.className = `subject-badge badge-${q.subject}`;
+      subjectBadge.textContent = `${q.subject}｜${q.unit}`;
+      questionText.innerHTML = q.question;
+
+      optionsList.innerHTML = "";
+      feedbackBox.className = "feedback-box";
+      feedbackBox.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      const alreadySolved = state.solvedIds.has(q.id);
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+        if (alreadySolved && idx === q.answer) btn.classList.add("correct");
+        btn.addEventListener("click", () => handleAnswer(q, idx, btn));
+        optionsList.appendChild(btn);
+      });
+
+      if (alreadySolved) {
+        feedbackBox.className = "feedback-box show success";
+        feedbackBox.innerHTML = `<strong>✅ 已完成此題！</strong>${q.explanation}`;
+      }
+      startQuestionTimer(q.id);
+    }
+
+    function handleAnswer(q, chosenIdx, clickedBtn) {
+      if (state.solvedIds.has(q.id)) return;
+      pauseQuestionTimer();
+      const m = qMetrics[q.id];
+      m.attempts += 1;
+      if (m.firstClickMs === null) {
+        m.firstClickMs = m.totalMs;
+        if (m.firstClickMs < 2500) m.isFastGuess = true;
+      }
+
+      optionsList.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("wrong"));
+
+      if (chosenIdx === q.answer) {
+        m.solved = true;
+        if (m.attempts === 1) m.firstTryCorrect = true;
+        clickedBtn.classList.add("correct");
+        state.solvedIds.add(q.id);
+        state.unlockedOrnaments.add(q.unlockOrnament);
+        let rewardText = `解鎖裝飾「${ORNAMENTS[q.unlockOrnament].name}」`;
+        if (q.unlockColor) {
+          state.unlockedColors.add(q.unlockColor);
+          const colorObj = COLORS.find(c => c.hex === q.unlockColor);
+          rewardText += ` ＋ 畫筆顏色「${colorObj.name}」`;
+        }
+
+        feedbackBox.className = "feedback-box show success";
+        feedbackBox.innerHTML = `
+          <div><strong>🎉 答對了！</strong>${rewardText}！（本題停留 ${(m.totalMs / 1000).toFixed(1)} 秒）</div>
+          <div style="margin-top:4px;">💡 <strong>小解析：</strong>${q.explanation}</div>
+          <button class="next-q-btn" id="nextQBtn">下一題 ➜</button>
+        `;
+
+        document.getElementById("nextQBtn").addEventListener("click", goNextUnsolved);
+        updateProgressUI();
+        updateTelemetryUI();
+        syncToGAS(q.id);
+        renderQNav();
+        renderOrnaments();
+        renderPalette();
+        showToast(`🎁 獲得新獎勵：${rewardText}！`);
+      } else {
+        startQuestionTimer(q.id);
+        updateTelemetryUI();
+        clickedBtn.classList.add("wrong");
+        feedbackBox.className = "feedback-box show error";
+        feedbackBox.innerHTML = `<strong>再想一想喔！</strong>這題可以再試一次，想想課本裡學過的概念，選對就能解鎖裝飾品！`;
+      }
+    }
+
+    function goNextUnsolved() {
+      const list = getFilteredQuestions();
+      const currIdx = list.findIndex(item => item.id === state.currentQId);
+      for (let i = 1; i <= list.length; i++) {
+        const candidate = list[(currIdx + i) % list.length];
+        if (!state.solvedIds.has(candidate.id)) {
+          state.currentQId = candidate.id;
+          renderQuiz();
+          return;
+        }
+      }
+      const anyLeft = QUESTIONS.find(q => !state.solvedIds.has(q.id));
+      if (anyLeft) {
+        state.activeSubject = "全部";
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.subject === "全部"));
+        state.currentQId = anyLeft.id;
+        renderQuiz();
+      } else {
+        showToast("🎄 太棒了！18 題全部通關，可以下載彩色卡片或黑白著色圖囉！");
+      }
+    }
+
+    document.getElementById("subjectTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      state.activeSubject = btn.dataset.subject;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      const list = getFilteredQuestions();
+      if (!list.some(q => q.id === state.currentQId)) state.currentQId = list[0].id;
+      renderQuiz();
+    });
+
+    function renderOrnaments() {
+      ornamentGrid.innerHTML = "";
+      ORNAMENTS.forEach(orn => {
+        const unlocked = state.unlockedOrnaments.has(orn.id);
+        const card = document.createElement("div");
+        card.className = `orn-item ${unlocked ? "unlocked" : "locked"}`;
+        card.innerHTML = `
+          ${unlocked ? "" : '<span class="lock-badge">🔒</span>'}
+          ${orn.svg}
+          <span class="orn-name">${orn.name}</span>
+        `;
+        card.addEventListener("click", () => {
+          if (!unlocked) {
+            showToast("🔒 答對題目就能解鎖這個聖誕裝飾喔！");
+            return;
+          }
+          addStickerToStage(orn.id, 38 + Math.random() * 24, 30 + Math.random() * 35);
+          setToolMode("move");
+        });
+        ornamentGrid.appendChild(card);
+      });
+    }
+
+    let stickerUidCounter = 1;
+    function addStickerToStage(ornId, xPct, yPct) {
+      const uid = stickerUidCounter++;
+      state.placedStickers.push({ uid, ornId, xPct, yPct, size: 62, rot: 0 });
+      state.selectedStickerUid = uid;
+      renderStickers();
+      scheduleAutoSave();
+    }
+
+    function renderStickers() {
+      stickerLayer.innerHTML = "";
+      state.placedStickers.forEach(st => {
+        const orn = ORNAMENTS[st.ornId];
+        const el = document.createElement("div");
+        el.className = "placed-sticker" + (st.uid === state.selectedStickerUid ? " selected" : "");
+        el.style.left = `${st.xPct}%`;
+        el.style.top = `${st.yPct}%`;
+        el.innerHTML = `
+          <div class="sticker-controls">
+            <button class="sc-btn" data-act="bigger">＋</button>
+            <button class="sc-btn" data-act="smaller">－</button>
+            <button class="sc-btn" data-act="rotate">↻</button>
+            <button class="sc-btn del" data-act="delete">✕</button>
+          </div>
+          <div style="width:${st.size}px;height:${st.size}px;transform:rotate(${st.rot}deg);">${orn.svg}</div>
+        `;
+
+        el.querySelector(".sticker-controls").addEventListener("pointerdown", (e) => e.stopPropagation());
+        el.querySelector(".sticker-controls").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const act = e.target.dataset.act;
+          if (!act) return;
+          if (act === "bigger") st.size = Math.min(130, st.size + 10);
+          if (act === "smaller") st.size = Math.max(30, st.size - 10);
+          if (act === "rotate") st.rot = (st.rot + 20) % 360;
+          if (act === "delete") {
+            state.placedStickers = state.placedStickers.filter(item => item.uid !== st.uid);
+            state.selectedStickerUid = null;
+          }
+          renderStickers();
+          scheduleAutoSave();
+        });
+
+        el.addEventListener("pointerdown", (e) => {
+          if (state.toolMode !== "move") return;
+          e.stopPropagation();
+          state.selectedStickerUid = st.uid;
+          renderStickers();
+          const rect = stickerLayer.getBoundingClientRect();
+          const moveHandler = (ev) => {
+            st.xPct = Math.max(5, Math.min(95, ((ev.clientX - rect.left) / rect.width) * 100));
+            st.yPct = Math.max(5, Math.min(95, ((ev.clientY - rect.top) / rect.height) * 100));
+            const liveEl = stickerLayer.querySelector(`[data-uid="${st.uid}"]`);
+            if (liveEl) {
+              liveEl.style.left = `${st.xPct}%`;
+              liveEl.style.top = `${st.yPct}%`;
+            }
+          };
+          const upHandler = () => {
+            window.removeEventListener("pointermove", moveHandler);
+            window.removeEventListener("pointerup", upHandler);
+            scheduleAutoSave();
+          };
+          window.addEventListener("pointermove", moveHandler);
+          window.addEventListener("pointerup", upHandler);
+        });
+
+        el.dataset.uid = st.uid;
+        stickerLayer.appendChild(el);
+      });
+    }
+
+    stickerLayer.addEventListener("pointerdown", () => {
+      if (state.selectedStickerUid !== null) {
+        state.selectedStickerUid = null;
+        renderStickers();
+      }
+    });
+
+    // 畫筆邏輯
+    const drawCtx = drawCanvas.getContext("2d");
+    let isDrawing = false;
+    let lastPt = null;
+
+    function saveDrawSnapshot() {
+      if (state.drawHistory.length >= 20) state.drawHistory.shift();
+      state.drawHistory.push(drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height));
+    }
+
+    function getCanvasPoint(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * drawCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * drawCanvas.height
+      };
+    }
+
+    drawCanvas.addEventListener("pointerdown", (e) => {
+      if (state.toolMode === "move") return;
+      saveDrawSnapshot();
+      isDrawing = true;
+      lastPt = getCanvasPoint(e);
+      drawCanvas.setPointerCapture(e.pointerId);
+      drawStroke(lastPt, lastPt);
+    });
+
+    drawCanvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      const pt = getCanvasPoint(e);
+      drawStroke(lastPt, pt);
+      lastPt = pt;
+    });
+
+    function stopDrawing() {
+      if (isDrawing) scheduleAutoSave();
+      isDrawing = false;
+      lastPt = null;
+    }
+    drawCanvas.addEventListener("pointerup", stopDrawing);
+    drawCanvas.addEventListener("pointercancel", stopDrawing);
+
+    function drawStroke(p1, p2) {
+      drawCtx.save();
+      drawCtx.lineCap = "round";
+      drawCtx.lineJoin = "round";
+      drawCtx.lineWidth = state.brushSize;
+      if (state.toolMode === "erase") {
+        drawCtx.globalCompositeOperation = "destination-out";
+        drawCtx.strokeStyle = "rgba(0,0,0,1)";
+      } else {
+        drawCtx.globalCompositeOperation = "source-over";
+        drawCtx.strokeStyle = state.activeColor;
+      }
+      drawCtx.beginPath();
+      drawCtx.moveTo(p1.x, p1.y);
+      drawCtx.lineTo(p2.x, p2.y);
+      drawCtx.stroke();
+      drawCtx.restore();
+    }
+
+    function renderPalette() {
+      colorPalette.innerHTML = "";
+      COLORS.forEach(c => {
+        const unlocked = state.unlockedColors.has(c.hex);
+        const sw = document.createElement("button");
+        sw.className = "color-swatch" + (unlocked ? "" : " locked") + (state.activeColor === c.hex ? " active" : "");
+        sw.style.background = c.hex;
+        sw.title = unlocked ? c.name : `${c.name}（答題解鎖）`;
+        sw.addEventListener("click", () => {
+          if (!unlocked) { showToast(`🔒 答對題目就能解鎖「${c.name}」畫筆喔！`); return; }
+          state.activeColor = c.hex;
+          setToolMode("draw");
+          renderPalette();
+        });
+        colorPalette.appendChild(sw);
+      });
+    }
+
+    function setToolMode(mode) {
+      state.toolMode = mode;
+      document.getElementById("modeMoveBtn").classList.toggle("active", mode === "move");
+      document.getElementById("modeDrawBtn").classList.toggle("active", mode === "draw");
+      document.getElementById("modeEraseBtn").classList.toggle("active", mode === "erase");
+      canvasStage.classList.toggle("stage-mode-move", mode === "move");
+      canvasStage.classList.toggle("stage-mode-draw", mode !== "move");
+      if (mode !== "move") {
+        state.selectedStickerUid = null;
+        renderStickers();
+      }
+    }
+
+    document.getElementById("modeMoveBtn").addEventListener("click", () => setToolMode("move"));
+    document.getElementById("modeDrawBtn").addEventListener("click", () => setToolMode("draw"));
+    document.getElementById("modeEraseBtn").addEventListener("click", () => setToolMode("erase"));
+    document.getElementById("brushSize").addEventListener("change", (e) => { state.brushSize = Number(e.target.value); });
+    document.getElementById("undoDrawBtn").addEventListener("click", () => {
+      if (state.drawHistory.length > 0) drawCtx.putImageData(state.drawHistory.pop(), 0, 0);
+    });
+    document.getElementById("clearDrawBtn").addEventListener("click", () => {
+      saveDrawSnapshot();
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    });
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    // 雙模式匯出：isColoring = false (彩色卡片) | true (黑白線稿著色圖檔)
+    async function exportCard(isColoring) {
+      const cardW = 1200;
+      const cardH = 1700;
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = cardW;
+      outCanvas.height = cardH;
+      const ctx = outCanvas.getContext("2d");
+
+      ctx.fillStyle = isColoring ? "#ffffff" : "#fff9ef";
+      ctx.fillRect(0, 0, cardW, cardH);
+
+      if (isColoring) {
+        drawTreeBase(ctx, cardW, 1500, true);
+        // 將學生手繪塗鴉轉為純黑線條疊加至著色版
+        const lineDraw = document.createElement("canvas");
+        lineDraw.width = drawCanvas.width;
+        lineDraw.height = drawCanvas.height;
+        const lctx = lineDraw.getContext("2d");
+        lctx.drawImage(drawCanvas, 0, 0);
+        lctx.globalCompositeOperation = "source-in";
+        lctx.fillStyle = "#111111";
+        lctx.fillRect(0, 0, lineDraw.width, lineDraw.height);
+        ctx.drawImage(lineDraw, 0, 0, cardW, 1500);
+      } else {
+        ctx.drawImage(bgCanvas, 0, 0, cardW, 1500);
+        ctx.drawImage(drawCanvas, 0, 0, cardW, 1500);
+      }
+
+      const stageW = stickerLayer.clientWidth || 580;
+      const scaleFactor = cardW / stageW;
+
+      for (const st of state.placedStickers) {
+        const orn = ORNAMENTS[st.ornId];
+        const svgStr = isColoring ? orn.lineSvg : orn.svg;
+        const img = await loadImage(svgToDataUrl(svgStr));
+        const px = (st.xPct / 100) * cardW;
+        const py = (st.yPct / 100) * 1500;
+        const drawSize = st.size * scaleFactor;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate((st.rot * Math.PI) / 180);
+        ctx.drawImage(img, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+        ctx.restore();
+      }
+
+      // 下方簽名祝福區
+      ctx.fillStyle = isColoring ? "#ffffff" : "#fff9ef";
+      ctx.fillRect(0, 1500, cardW, 200);
+      ctx.strokeStyle = isColoring ? "#111111" : "#f5b700";
+      ctx.lineWidth = isColoring ? 4 : 6;
+      ctx.beginPath();
+      ctx.moveTo(isColoring ? 28 : 0, 1500);
+      ctx.lineTo(isColoring ? cardW - 28 : cardW, 1500);
+      ctx.stroke();
+
+      const studentName = studentSelect.value || "四年丙班 聖誕小畫家";
+      const wishText = document.getElementById("wishText").value.trim() || "聖誕快樂！期末考順利加油！";
+
+      ctx.fillStyle = isColoring ? "#111111" : "#164e3f";
+      ctx.font = "bold 38px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.fillText(isColoring ? `★ ${wishText}` : `🎄 ${wishText}`, 48, 1572);
+
+      ctx.fillStyle = isColoring ? "#222222" : "#475569";
+      ctx.font = "bold 28px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.fillText(`班級座號姓名：${studentName}　｜　闖關進度：${state.solvedIds.size} / ${QUESTIONS.length} 題`, 48, 1638);
+
+      const dataUrl = outCanvas.toDataURL("image/png");
+      const safeName = studentName.replace(/\s+/g, "_");
+      const fileName = isColoring ? `${safeName}_聖誕樹著色圖.png` : `${safeName}_彩繪聖誕樹卡片.png`;
+
+      document.getElementById("modalTitle").textContent = isColoring
+        ? "🖍️ 黑白線稿著色版已準備好！"
+        : "🎉 彩色聖誕樹完成圖已準備好！";
+      document.getElementById("previewImg").src = dataUrl;
+      const manualLink = document.getElementById("manualDownloadLink");
+      manualLink.href = dataUrl;
+      manualLink.download = fileName;
+      document.getElementById("previewModal").classList.add("open");
+
+      // 直接將學生的圖檔上傳至老師的 Google 雲端硬碟資料夾，並同步最新裝飾位置進度
+      if (studentSelect.value) syncToGAS(null);
+      uploadArtworkToGAS(studentSelect.value, fileName, dataUrl);
+    }
+
+    async function uploadArtworkToGAS(selectedStudent, fileName, dataUrl) {
+      const statusEl = document.getElementById("modalUploadStatus");
+      if (!selectedStudent) {
+        statusEl.style.color = "#b45309";
+        statusEl.textContent = "💡 若先選擇「班級座號姓名」，作品會自動存進老師的雲端資料夾喔！";
+        return;
+      }
+
+      statusEl.style.color = "#0369a1";
+      statusEl.textContent = "☁️ 正在將作品存進老師的雲端資料夾...";
+
+      const payload = {
+        action: "saveArtwork",
+        student: selectedStudent,
+        fileName: fileName,
+        imageBase64: dataUrl
+      };
+
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.success) {
+              statusEl.style.color = "#15803d";
+              statusEl.textContent = `✅ 已自動存進老師的「${res.folderName || "學生聖誕樹作品集"}」資料夾！`;
+              showToast(`☁️ 已存入雲端資料夾：${fileName}`);
+            } else {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = "⚠️ 雲端存檔失敗：" + ((res && res.error) || "未知錯誤");
+            }
+          })
+          .withFailureHandler((err) => {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "⚠️ 雲端存檔連線失敗：" + err;
+          })
+          .saveStudentArtwork(payload);
+        return;
+      }
+
+      if (GAS_WEB_APP_URL) {
+        try {
+          await fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ 已送出圖檔至老師的雲端資料夾！";
+        } catch (err) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "⚠️ 雲端存檔失敗，請檢查網路。";
+        }
+        return;
+      }
+
+      statusEl.style.color = "#64748b";
+      statusEl.textContent = "💾 已於本機產生圖檔（部署至 GAS 後會自動存入老師的雲端資料夾）";
+    }
+
+    document.getElementById("exportPngBtn").addEventListener("click", () => exportCard(false));
+    document.getElementById("exportColoringBtn").addEventListener("click", () => exportCard(true));
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("previewModal").classList.remove("open");
+    });
+
+    document.getElementById("printImgBtn").addEventListener("click", () => {
+      const src = document.getElementById("previewImg").src;
+      const w = window.open("", "_blank");
+      if (w) {
+        w.document.write(`<html><body style="margin:0;display:flex;justify-content:center;align-items:center;"><img src="${src}" style="max-width:100%;max-height:100vh;" onload="window.print();"/></body></html>`);
+        w.document.close();
+      }
+    });
+
+    updateProgressUI();
+    renderQuiz();
+    renderOrnaments();
+    renderPalette();
+  </script>
+</body>
+</html>
